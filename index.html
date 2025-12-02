@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Secure Password Strength Analyzer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="icon-wrapper">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h1>Secure Password Strength Analyzer</h1>
+            <p class="subtitle">Analyze your password strength with AI-powered insights</p>
+        </div>
+
+        <div class="card">
+            <div class="input-group">
+                <div class="input-wrapper">
+                    <input 
+                        id="password" 
+                        type="password" 
+                        placeholder="Enter your password here..." 
+                        autocomplete="off" 
+                        class="password-input"
+                        maxlength="20"
+                    />
+                    <button id="toggleBtn" class="toggle-btn" title="Show/Hide">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <div class="password-length">
+                    <span id="lengthDisplay">0</span> / 20 characters
+                </div>
+            </div>
+
+            <div class="strength-meter">
+                <div id="strengthBar" class="strength-bar"></div>
+            </div>
+
+            <div class="button-group">
+                <button id="checkBtn" class="btn btn-primary">
+                    <i class="fas fa-check-circle"></i> Check Strength
+                </button>
+                <button id="clearBtn" class="btn btn-secondary">
+                    <i class="fas fa-redo"></i> Clear
+                </button>
+            </div>
+
+            <div id="result" class="result hidden">
+                <div class="result-header">
+                    <span id="strengthLabel" class="strength-label"></span>
+                    <span id="scoreDisplay" class="score-display"></span>
+                </div>
+                <div id="strengthIcon" class="strength-icon"></div>
+            </div>
+
+            <div id="suggestionsContainer" class="suggestions-container hidden">
+                <div class="suggestions-header">
+                    <i class="fas fa-lightbulb"></i> Improvement Suggestions
+                </div>
+                <ul id="suggestions" class="suggestions"></ul>
+            </div>
+
+            <div class="password-tips">
+                <h3><i class="fas fa-info-circle"></i> Password Tips</h3>
+                <ul>
+                    <li>Use at least <strong>8 characters</strong></li>
+                    <li>Mix <strong>uppercase</strong> and <strong>lowercase</strong> letters</li>
+                    <li>Include <strong>numbers</strong> (0-9)</li>
+                    <li>Add <strong>special symbols</strong> (!@#$%^&*)</li>
+                    <li>Avoid <strong>dictionary words</strong> and sequences</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Your password is analyzed locally on your device. Never shared with anyone.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
